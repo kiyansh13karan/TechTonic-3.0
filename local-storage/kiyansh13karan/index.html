@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-Notes & Theme Board — kiyansh13karan</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="board-shell">
+    <header class="board-header">
+      <div>
+        <h1>Quick-Notes Board</h1>
+        <p>Notes and theme preference persist across page reloads via <code>localStorage</code>.</p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-pressed="false"
+      >
+        Dark Mode
+      </button>
+    </header>
+
+    <form id="note-form" class="composer" novalidate>
+      <label for="note-input" class="field-label">New Note</label>
+      <textarea
+        id="note-input"
+        rows="3"
+        maxlength="280"
+        placeholder="Jot down an idea, task, or reminder..."
+      ></textarea>
+
+      <div class="composer-controls">
+        <fieldset class="color-picker">
+          <legend>Color Tag</legend>
+          <label class="tag-option tag-yellow">
+            <input type="radio" name="note-color" value="yellow" checked />
+            <span>Yellow</span>
+          </label>
+          <label class="tag-option tag-mint">
+            <input type="radio" name="note-color" value="mint" />
+            <span>Mint</span>
+          </label>
+          <label class="tag-option tag-sky">
+            <input type="radio" name="note-color" value="sky" />
+            <span>Sky</span>
+          </label>
+          <label class="tag-option tag-rose">
+            <input type="radio" name="note-color" value="rose" />
+            <span>Rose</span>
+          </label>
+          <label class="tag-option tag-lavender">
+            <input type="radio" name="note-color" value="lavender" />
+            <span>Lavender</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="add-btn">Add Note</button>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+
+    <section class="notes-section" aria-label="Saved notes">
+      <div class="notes-bar">
+        <h2>Saved Notes</h2>
+        <span id="notes-count" class="notes-count">0 notes</span>
+      </div>
+
+      <p id="empty-state" class="empty-state">
+        No notes yet. Write one above and pick a color tag.
+      </p>
+
+      <ul id="notes-grid" class="notes-grid"></ul>
+    </section>
+  </main>
+</body>
+</html>

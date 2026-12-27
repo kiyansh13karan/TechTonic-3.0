@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-Speech Playground — kiyansh13karan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="studio-header">
+      <div>
+        <h1>Text-to-Speech Playground</h1>
+        <p>Experiment with system voices, pitch, and speaking rate using the Web Speech API.</p>
+      </div>
+      <span class="status-badge" id="status-badge">Ready</span>
+    </header>
+
+    <form id="tts-form" class="studio-form" novalidate>
+      <div class="field">
+        <div class="label-row">
+          <label for="speech-text">Script</label>
+          <span class="char-count" id="char-count">0 chars</span>
+        </div>
+        <textarea
+          id="speech-text"
+          rows="5"
+          maxlength="800"
+          placeholder="Type something for the browser to speak..."
+        >Hello! Welcome to the Text-to-Speech Playground. Pick a voice and adjust the pitch or speed below.</textarea>
+      </div>
+
+      <div class="field">
+        <label for="voice-select">Voice</label>
+        <select id="voice-select">
+          <option value="">Loading system voices...</option>
+        </select>
+      </div>
+
+      <div class="sliders">
+        <div class="field">
+          <div class="label-row">
+            <label for="rate-range">Rate</label>
+            <span class="range-val" id="rate-value">1.0x</span>
+          </div>
+          <input id="rate-range" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pitch-range">Pitch</label>
+            <span class="range-val" id="pitch-value">1.0</span>
+          </div>
+          <input id="pitch-range" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+      </div>
+
+      <p class="feedback" id="feedback" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="speak-btn">Speak</button>
+        <button type="button" class="btn btn-secondary" id="pause-btn" disabled>Pause</button>
+        <button type="button" class="btn btn-danger" id="stop-btn" disabled>Stop</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

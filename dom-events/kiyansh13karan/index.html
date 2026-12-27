@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Event Visualizer — kiyansh13karan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="visualizer">
+    <header class="header">
+      <h1>Keyboard Event Visualizer</h1>
+      <p>Press any key to inspect <code>event.key</code>, <code>event.code</code>, and modifier states in real time.</p>
+    </header>
+
+    <section class="key-stage" aria-live="polite">
+      <div class="keycap" id="keycap">
+        <span class="keycap-label" id="keycap-label">Press a key</span>
+        <span class="keycap-state" id="keycap-state">Idle</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Event metadata">
+      <article class="metric-card">
+        <span class="metric-label">event.key</span>
+        <strong class="metric-value" id="meta-key">—</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">event.code</span>
+        <strong class="metric-value" id="meta-code">—</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">location</span>
+        <strong class="metric-value" id="meta-location">—</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">repeat</span>
+        <strong class="metric-value" id="meta-repeat">false</strong>
+      </article>
+    </section>
+
+    <section class="modifiers-section">
+      <h2>Modifier Keys</h2>
+      <div class="modifier-grid" id="modifier-grid">
+        <div class="modifier-pill" data-mod="Shift">Shift</div>
+        <div class="modifier-pill" data-mod="Control">Control</div>
+        <div class="modifier-pill" data-mod="Alt">Alt</div>
+        <div class="modifier-pill" data-mod="Meta">Meta</div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Last 5 Keys</h2>
+        <button type="button" class="clear-btn" id="clear-btn">Clear</button>
+      </div>
+      <ul class="history-strip" id="history-strip" aria-label="Recent 5 keys">
+        <li class="history-empty">No keys pressed yet</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

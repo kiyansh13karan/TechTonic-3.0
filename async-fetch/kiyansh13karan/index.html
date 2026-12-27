@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Card Generator — kiyansh13karan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>GitHub Profile Card</h1>
+      <p>Enter any GitHub username to fetch and render their live developer card.</p>
+    </header>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="username-input">GitHub Username</label>
+      <input
+        id="username-input"
+        type="text"
+        placeholder="Search username (e.g. kiyansh13karan)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <section id="loading-state" class="status-card loading-card" hidden aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching profile from GitHub...</span>
+    </section>
+
+    <section id="error-state" class="status-card error-card" hidden role="alert">
+      <strong id="error-title">Request failed</strong>
+      <p id="error-message"></p>
+    </section>
+
+    <article id="profile-card" class="profile-card" hidden>
+      <div class="profile-top">
+        <img id="avatar" class="avatar" src="" alt="" width="88" height="88" />
+        <div class="identity">
+          <h2 id="display-name"></h2>
+          <p id="handle" class="handle"></p>
+          <p id="joined" class="joined"></p>
+        </div>
+      </div>
+
+      <p id="bio" class="bio"></p>
+
+      <dl class="stats">
+        <div class="stat-box">
+          <dt>Repositories</dt>
+          <dd id="repos-count">0</dd>
+        </div>
+        <div class="stat-box">
+          <dt>Followers</dt>
+          <dd id="followers-count">0</dd>
+        </div>
+        <div class="stat-box">
+          <dt>Following</dt>
+          <dd id="following-count">0</dd>
+        </div>
+      </dl>
+
+      <div class="profile-footer">
+        <span id="location" class="location"></span>
+        <a
+          id="profile-link"
+          class="profile-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub &rarr;
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
